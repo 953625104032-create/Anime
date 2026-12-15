@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demon Slayer 3D Gallery</title>
+
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+<script>
+AFRAME.registerComponent('show-character', {
+  schema: {
+    name: {type: 'string'},
+    model: {type: 'string'},
+    sound: {type: 'string'}
+  },
+
+  init: function () {
+    this.el.addEventListener('click', () => {
+
+      const model = document.querySelector(this.data.model);
+      const audio = document.querySelector(this.data.sound);
+
+      console.log("Selected:", this.data.name);
+
+      document.querySelector('#infoText')
+        .setAttribute('value', this.data.name);
+
+      // Hide all characters
+      document.querySelectorAll('.demon-model')
+        .forEach(item => item.setAttribute('visible', false));
+
+      // Show selected character
+      if (model) {
+        model.setAttribute('visible', true);
+      }
+
+      // Stop previous audio
+      document.querySelectorAll('.character-sound')
+        .forEach(item => {
+          if (item.components.sound &&
+              item.components.sound.isPlaying) {
+            item.components.sound.stopSound();
+          }
+        });
+
+      // Play selected audio
+      if (audio && audio.components.sound) {
+        audio.components.sound.playSound();
+      }
+    });
+  }
+});
+</script>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+}
+</style>
+</head>
+
+<body>
+
+<a-scene
+  cursor="rayOrigin: mouse"
+  raycaster="objects: .clickable"
+  background="color: #10050A">
+
+  <a-assets>
+
+    <!-- 3D MODELS -->
+    <a-asset-item id="tanjiroModel"
+      src="models/tanjiro.glb"></a-asset-item>
+
+    <a-asset-item id="nezukoModel"
+      src="models/nezuko.glb"></a-asset-item>
+
+    <a-asset-item id="zenitsuModel"
+      src="models/zenitsu.glb"></a-asset-item>
+
+    <a-asset-item id="inosukeModel"
+      src="models/inosuke.glb"></a-asset-item>
+
+    <!-- AUDIO -->
+    <audio id="tanjiroAudio" src="audio/tanjiro.mp3"></audio>
+    <audio id="nezukoAudio" src="audio/nezuko.mp3"></audio>
+    <audio id="zenitsuAudio" src="audio/zenitsu.mp3"></audio>
+    <audio id="inosukeAudio" src="audio/inosuke.mp3"></audio>
+
+  </a-assets>
+
+  <!-- LIGHTS -->
+  <a-light type="ambient"
+    color="#FFFFFF" intensity="1"></a-light>
+
+  <a-light type="point"
+    position="0 4 0"
+    color="#FF3333" intensity="1.5"></a-light>
+
+  <a-light type="point"
+    position="-4 3 -2"
+    color="#FF7777" intensity="1"></a-light>
+
+  <a-light type="point"
+    position="4 3 -2"
+    color="#FF7777" intensity="1"></a-light>
+
+  <!-- FLOOR -->
+  <a-plane position="0 0 0"
+    rotation="-90 0 0"
+    width="12" height="12"
+    color="#250914"></a-plane>
+
+  <!-- CEILING -->
+  <a-plane position="0 5 0"
+    rotation="90 0 0"
+    width="12" height="12"
+    color="#16060D"></a-plane>
+
+  <!-- BACK WALL -->
+  <a-box position="0 2.5 -6"
+    width="12" height="5" depth="0.2"
+    color="#4A101B"></a-box>
+
+  <!-- LEFT WALL -->
+  <a-box position="-6 2.5 0"
+    width="0.2" height="5" depth="12"
+    color="#300A17"></a-box>
+
+  <!-- RIGHT WALL -->
+  <a-box position="6 2.5 0"
+    width="0.2" height="5" depth="12"
+    color="#300A17"></a-box>
+
+  <!-- WALL DECORATION -->
+  <a-box position="0 2.5 -5.85"
+    width="8" height="0.08" depth="0.05"
+    color="#D6A34A"></a-box>
+
+  <a-box position="-5.85 2.5 0"
+    width="0.05" height="0.08" depth="8"
+    color="#D6A34A"></a-box>
+
+  <a-box position="5.85 2.5 0"
+    width="0.05" height="0.08" depth="8"
+    color="#D6A34A"></a-box>
+
+  <!-- TITLE -->
+  <a-text value="DEMON SLAYER"
+    position="-2 4.3 -5.7"
+    color="#FFD36A"
+    width="5"></a-text>
+
+  <a-text id="infoText"
+    value="SELECT A CHARACTER"
+    position="-2 3.7 -5.7"
+    color="white"
+    width="5"></a-text>
+
+  <!-- TANJIRO FRONT VIEW -->
+  <a-entity id="tanjiro3D"
+    class="demon-model"
+    gltf-model="#tanjiroModel"
+    position="0 0 -2"
+    rotation="0 0 0"
+    scale="1 1 1"
+    visible="false"></a-entity>
+
+  <!-- NEZUKO FRONT VIEW -->
+  <a-entity id="nezuko3D"
+    class="demon-model"
+    gltf-model="#nezukoModel"
+    position="0 0 -2"
+    rotation="0 0 0"
+    scale="1 1 1"
+    visible="false"></a-entity>
+
+  <!-- ZENITSU FRONT VIEW -->
+  <a-entity id="zenitsu3D"
+    class="demon-model"
+    gltf-model="#zenitsuModel"
+    position="0 0 -2"
+    rotation="0 0 0"
+    scale="1 1 1"
+    visible="false"></a-entity>
+
+  <!-- INOSUKE FRONT VIEW -->
+  <a-entity id="inosuke3D"
+    class="demon-model"
+    gltf-model="#inosukeModel"
+    position="0 0 -2"
+    rotation="0 0 0"
+    scale="1 1 1"
+    visible="false"></a-entity>
+
+  <!-- CHARACTER BUTTONS -->
+
+  <a-plane class="clickable"
+    position="-3 1.5 -5.7"
+    width="1.5" height="0.6"
+    color="#B22222"
+    show-character="name: TANJIRO KAMADO; model: #tanjiro3D; sound: #tanjiroSound">
+    <a-text value="TANJIRO"
+      align="center"
+      position="0 0 0.02"
+      color="white" width="3"></a-text>
+  </a-plane>
+
+  <a-plane class="clickable"
+    position="-1 1.5 -5.7"
+    width="1.5" height="0.6"
+    color="#D875A7"
+    show-character="name: NEZUKO KAMADO; model: #nezuko3D; sound: #nezukoSound">
+    <a-text value="NEZUKO"
+      align="center"
+      position="0 0 0.02"
+      color="white" width="3"></a-text>
+  </a-plane>
+
+  <a-plane class="clickable"
+    position="1 1.5 -5.7"
+    width="1.5" height="0.6"
+    color="#E9B52F"
+    show-character="name: ZENITSU AGATSUMA; model: #zenitsu3D; sound: #zenitsuSound">
+    <a-text value="ZENITSU"
+      align="center"
+      position="0 0 0.02"
+      color="white" width="3"></a-text>
+  </a-plane>
+
+  <a-plane class="clickable"
+    position="3 1.5 -5.7"
+    width="1.5" height="0.6"
+    color="#416B3A"
+    show-character="name: INOSUKE HASHIBIRA; model: #inosuke3D; sound: #inosukeSound">
+    <a-text value="INOSUKE"
+      align="center"
+      position="0 0 0.02"
+      color="white" width="3"></a-text>
+  </a-plane>
+
+  <!-- AUDIO ENTITIES -->
+  <a-entity id="tanjiroSound"
+    class="character-sound"
+    sound="src: #tanjiroAudio"></a-entity>
+
+  <a-entity id="nezukoSound"
+    class="character-sound"
+    sound="src: #nezukoAudio"></a-entity>
+
+  <a-entity id="zenitsuSound"
+    class="character-sound"
+    sound="src: #zenitsuAudio"></a-entity>
+
+  <a-entity id="inosukeSound"
+    class="character-sound"
+    sound="src: #inosukeAudio"></a-entity>
+
+  <!-- CAMERA -->
+  <a-entity position="0 1.6 4">
+    <a-camera></a-camera>
+  </a-entity>
+
+</a-scene>
+
+</body>
+</html>
